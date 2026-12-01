@@ -1,6 +1,6 @@
 class FirstDay
 
-  def three_most_recurring(file: File.open("dataset.txt"))
+  def sort_file_by_occurrence(file)
     dataset = file.read.split("\n")
     hash = Hash.new
 
@@ -12,7 +12,19 @@ class FirstDay
       end
     end
 
-    hash.sort_by { |k, v| -v}.take(3).map { _1.first.to_i }
+    hash
+  end
+
+  def three_most_recurring(file: File.open("dataset.txt"))
+    result = sort_file_by_occurrence(file)
+    
+    result.sort_by { |k, v| -v}.take(3).map { _1.first.to_i }
+  end
+
+  def three_least_recurring(file: File.open("dataset.txt"))
+    result = sort_file_by_occurrence(file)
+
+    result.sort_by { |k, v| v}.take(3).map { _1.first.to_i }
   end
 
   def multiply(numbers)
