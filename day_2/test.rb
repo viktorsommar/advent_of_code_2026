@@ -1,19 +1,40 @@
 require "rspec/autorun"
-require_relative "second_day.rb"
+require_relative "day_two.rb"
 
-describe "SecondDay" do
-  it "calculates travel based on pattern" do
-    c = SecondDay.new
-    pattern1 = "roygbv"
-    pattern2 = "vbgyor"
-    pattern3 = "vvvvvv"
+describe "DayTwo" do
+  it "calculates travel based on program obbvb" do
+    c = DayTwo.new
+    File.write("dataset_example.txt", "obbvb")
 
-    result1 = c.travel_distance(File.open("dataset_example.txt"), pattern1)
-    result2 = c.travel_distance(File.open("dataset_example.txt"), pattern2)
-    result3 = c.travel_distance(File.open("dataset_example.txt"), pattern3)
+    result = c.travel_distance(program: File.open("dataset_example.txt"))
 
-    expect(result1).to eq(11)
-    expect(result2).to eq(30)
-    expect(result3).to eq(35)
+    expect(result).to eq(16)
+  end
+
+  it "calculates travel based on program roygbv" do
+    c = DayTwo.new
+    File.write("dataset_example.txt", "roygbv")
+
+    result = c.travel_distance(program: File.open("dataset_example.txt"))
+
+    expect(result).to eq(11)
+  end
+
+  it "calculates travel based on program vbgyor" do
+    c = DayTwo.new
+    File.write("dataset_example.txt", "vbgyor")
+
+    result = c.travel_distance(program: File.open("dataset_example.txt"))
+
+    expect(result).to eq(30)
+  end
+
+  it "calculates travel based on program vvvvvv" do
+    c = DayTwo.new
+    File.write("dataset_example.txt", "vvvvvv")
+
+    result = c.travel_distance(program: File.open("dataset_example.txt"))
+
+    expect(result).to eq(35)
   end
 end
